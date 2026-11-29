@@ -92,7 +92,7 @@ body { font-family: 'Cairo', sans-serif; background: #f8fafc; color: #1e293b; }
       <div class="text-center text-[11px] text-slate-500 pt-2 border-t border-slate-800/60 leading-relaxed">
         <div>تصميم البرنامج: <span class="text-slate-300 font-semibold">سيف المعولي</span></div>
         <div dir="ltr">📞 98986817</div>
-        <div class="text-slate-600" dir="ltr">v 2026.11.28-e</div>
+        <div class="text-slate-600" dir="ltr">v 2026.11.29-a</div>
       </div>
     </div>
   </aside>
@@ -3388,12 +3388,12 @@ const App = {
                           const pct = sc.quota > 0 ? Math.round((sc.assigned / sc.quota) * 100) : 100;
                           return `
                             <option value="${sc.teacher.id}" ${!r.selfManaged && sc.teacher.id == r.selectedTeacherId ? 'selected' : ''}>
-                              ${esc(sc.teacher.name)} (${sc.assigned}/${sc.quota} - ${pct}%)${sc.sameClass ? ' 🏫 يدرس الصف' : ''}${sc.runViol ? ' ⚠ حصص متتالية' : ''}${sc.workedPrevDay ? ' ⚠ يومان متتاليان' : ''}
+                              ${esc(sc.teacher.name)} (${sc.assigned}/${sc.quota} - ${pct}%) · أسبوعي ${weekCountOf(sc.teacher)}/${sc.quota}${sc.sameClass ? ' 🏫 يدرس الصف' : ''}${sc.runViol ? ' ⚠ حصص متتالية' : ''}${sc.workedPrevDay ? ' ⚠ يومان متتاليان' : ''}
                             </option>
                           `;
                         }).join('')}
                         ${extras.length ? `<optgroup label="باقي الفارغين في هذه الحصة (استبعدهم التوزيع الآلي — الاختيار اليدوي)">${extras.map(x => `
-                            <option value="f${x.t.id}" ${!r.selfManaged && x.t.id == r.selectedTeacherId ? 'selected' : ''}>${esc(x.t.name)} (${db.cnt[x.t.id] || 0}/${quotaOf(x.t)} - ${pctOf(x.t)}%)${this.teachesClass(x.t, r.className) ? ' 🏫 يدرس الصف' : ''} — ${esc(x.reason)}</option>`).join('')}</optgroup>` : ''}
+                            <option value="f${x.t.id}" ${!r.selfManaged && x.t.id == r.selectedTeacherId ? 'selected' : ''}>${esc(x.t.name)} (${db.cnt[x.t.id] || 0}/${quotaOf(x.t)} - ${pctOf(x.t)}%) · أسبوعي ${weekCountOf(x.t)}/${quotaOf(x.t)}${this.teachesClass(x.t, r.className) ? ' 🏫 يدرس الصف' : ''} — ${esc(x.reason)}</option>`).join('')}</optgroup>` : ''}
                       </select>
                       ${selectedT && !r.selfManaged ? (this.waAlreadySent(selectedT.id, r.date, r.period)
                         ? `<span title="لن تُرسَل رسالة أخرى لنفس اليوم والحصة" class="bg-slate-100 text-slate-500 px-2 py-2 rounded-xl text-[11px] font-semibold">✓ أُرسلت واتساب</span>`
@@ -3407,7 +3407,7 @@ const App = {
                         <span>البديل الحالي: </span>
                         <strong class="text-emerald-900">${esc(selectedT.name)}</strong>
                         ${(r.scoredList || []).some(c => c.teacher.id == selectedT.id && c.runViol) ? '<span class="bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full text-[11px] font-bold mr-2">⚠ حصص متتالية</span>' : ''}${(r.scoredList || []).some(c => c.teacher.id == selectedT.id && c.workedPrevDay) ? '<span class="bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full text-[11px] font-bold mr-2">⚠ يومان متتاليان (اختيار يدوي)</span>' : ''}
-                        <span class="bg-white px-2 py-0.5 rounded-full border border-emerald-200 font-bold text-emerald-700 mr-2">${db.cnt[selectedT.id]||0}/${quotaOf(selectedT)} (${pctOf(selectedT)}%)</span>
+                        <span class="bg-white px-2 py-0.5 rounded-full border border-emerald-200 font-bold text-emerald-700 mr-2">${db.cnt[selectedT.id]||0}/${quotaOf(selectedT)} (${pctOf(selectedT)}%) · أسبوعي ${weekCountOf(selectedT)}/${quotaOf(selectedT)}</span>
                       </div>
                       <span class="flex items-center gap-2">
                         <span class="text-emerald-700 font-bold">✓ تم الإسناد</span>
